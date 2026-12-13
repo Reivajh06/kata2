@@ -1,0 +1,34 @@
+package reivajh06.kata2.loaders;
+
+import reivajh06.kata2.exceptions.LoaderException;
+
+import java.io.IOException;
+import java.net.URI;
+import java.net.URL;
+import java.util.List;
+
+public class URLMobLoader implements Loader {
+
+	private final URL url;
+
+	public URLMobLoader(String url) {
+		try {
+			this.url = URI.create(url).toURL();
+
+		} catch (Exception e) {
+			throw new LoaderException("Invalid url: %s".formatted(url), e);
+		}
+	}
+
+	@Override
+	public List<String> load() {
+		try {
+			List<String> load = load(url.openStream());
+			load.removeFirst();
+			return load;
+
+		} catch (IOException e) {
+			throw new LoaderException("Error while trying to load mob source via url: %s".formatted(url), e);
+		}
+	}
+}
