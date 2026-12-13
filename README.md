@@ -50,13 +50,14 @@ mvn clean compile
 mvn compile exec:java
 ```
 
-`Main` loads the bundled CSV from `src/main/resources/minecraft_mobs.csv` using `FileMobLoader` and writes the summary to `System.out`, so this step works offline.
+`Main` loads the bundled CSV from `src/main/resources/minecraft_mobs.csv` using `FileMobLoader` and writes the summary both to `target/mobs-summary.txt` (via `FileOutputStream`) and to `System.out`, so this step works offline.
 
 Output:
 
 ```
 Mobs loaded: 78
 Mobs by behavior type: {PEACEFUL=34, HOSTILE=33, CONDITIONAL=11}
+Summary also written to: target/mobs-summary.txt
 ```
 
 If a row is invalid, one message per error is written after the summary.
@@ -190,12 +191,15 @@ kata2/
 
 ## Kata repetitions
 
-Each repetition was rebuilt from scratch on its own branch with the same core structure (`Loader` → `MobParser` → `MobsAnalyzer` → `MobWriter`) and a small variation in the input source or output destination. When finished, each repetition is merged into `master` and marked with a tag:
+Each repetition was rebuilt from scratch on its own branch with the same core structure (`Loader` → `MobParser` → `MobsAnalyzer` → `MobWriter`) and a small variation in the input source or output destination. When finished, each repetition was merged into `master` and marked with a tag:
 
 | Repetition | Tag | Variation |
 |---|---|---|
 | 1 | [`v1.0.0`](https://github.com/Reivajh06/kata2/tree/v1.0.0) | First complete version (`URLMobLoader` reading the dataset from GitHub → console `System.out`). |
-| 2 | [`v2.0.0`](https://github.com/Reivajh06/kata2/tree/v2.0.0) | **Current.** Variation in input source: `Main` reads the bundled CSV via `FileMobLoader` (`src/main/resources/minecraft_mobs.csv`) → console `System.out`. |
+| 2 | [`v2.0.0`](https://github.com/Reivajh06/kata2/tree/v2.0.0) | Variation in input source: `Main` reads the bundled CSV via `FileMobLoader` (`src/main/resources/minecraft_mobs.csv`) → console `System.out`. |
+| 3 | [`v3.0.0`](https://github.com/Reivajh06/kata2/tree/v3.0.0) | **Final.** Variation in output destination: `Main` writes the summary to a file (`target/mobs-summary.txt` via `FileOutputStream`) as well as to the console (`System.out`). |
+
+The `master` branch contains the final version.
 
 ## Verification
 
