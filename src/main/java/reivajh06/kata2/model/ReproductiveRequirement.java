@@ -1,0 +1,23 @@
+package reivajh06.kata2.model;
+
+public enum ReproductiveRequirement {
+
+	WHEAT_SEEDS,
+	BUCKET_OF_TROPICAL_FISH,
+	DANDELION,
+	CACTUS,
+	RAW_SALMON,
+	WHEAT,
+	SWEET_BERRIES,
+	SLIMEBALL,
+	CRIMSON_FUNGI,
+	GOLDEN_APPLE,
+	HAY_BALE,
+	BAMBOO,
+	CARROT,
+	WARPED_FUNGUS,
+	SEAGRASS,
+	BED,
+	BEEF,
+	NONE
+}
