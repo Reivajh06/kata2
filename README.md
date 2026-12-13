@@ -50,7 +50,7 @@ mvn clean compile
 mvn compile exec:java
 ```
 
-`Main` loads the CSV through a URL from the GitHub repository, so this step uses an internet connection.
+`Main` loads the bundled CSV from `src/main/resources/minecraft_mobs.csv` using `FileMobLoader` and writes the summary to `System.out`, so this step works offline.
 
 Output:
 
@@ -190,13 +190,12 @@ kata2/
 
 ## Kata repetitions
 
-The kata was repeated with the same goal: read the dataset through an `InputStream`, transform it and write a summary. Each repetition can be identified in the commit history of `master`, the branch that holds the final version:
+Each repetition was rebuilt from scratch on its own branch with the same core structure (`Loader` → `MobParser` → `MobsAnalyzer` → `MobWriter`) and a small variation in the input source or output destination. When finished, each repetition is merged into `master` and marked with a tag:
 
-| Repetition | Commits | What was done / variation |
+| Repetition | Tag | Variation |
 |---|---|---|
-| 1 | `dfa45ff` … `c14095c` | First version: `Mob` entity and enums, CSV read with `FileInputStream`, groupings in `MobStatistics`. Source: **file**. Destination: **console**, through `System.out.println`. |
-| 2 | `506d429` … `008692d` | Parsing moved to `MobParser`, groupings generalised (`groupBy`, `groupFrequencies`, `filterMobs` in `MobsAnalyzer`) and the writer created. Variation: output through an **`OutputStream`**, without closing `System.out`. |
-| 3 | `377b8d7` … `5ab87e7` | `InputStream`-based `Loader` interface with two adapters, `FileMobLoader` and `URLMobLoader`. Controlled errors with `LoaderException` and `WriterException`, plus automated tests. Variation: **URL** source; **file** and **memory** destinations. |
+| 1 | [`v1.0.0`](https://github.com/Reivajh06/kata2/tree/v1.0.0) | First complete version (`URLMobLoader` reading the dataset from GitHub → console `System.out`). |
+| 2 | [`v2.0.0`](https://github.com/Reivajh06/kata2/tree/v2.0.0) | **Current.** Variation in input source: `Main` reads the bundled CSV via `FileMobLoader` (`src/main/resources/minecraft_mobs.csv`) → console `System.out`. |
 
 ## Verification
 

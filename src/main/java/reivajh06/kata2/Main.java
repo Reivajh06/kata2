@@ -1,17 +1,18 @@
 package reivajh06.kata2;
 
+import reivajh06.kata2.loaders.FileMobLoader;
 import reivajh06.kata2.loaders.Loader;
-import reivajh06.kata2.loaders.URLMobLoader;
 import reivajh06.kata2.model.BehaviorType;
 import reivajh06.kata2.model.Mob;
 
+import java.io.File;
 import java.util.Map;
 import java.util.TreeMap;
 
 public class Main {
 
 	public static void main(String[] args) {
-		Loader loader = new URLMobLoader("https://raw.githubusercontent.com/Reivajh06/kata2/develop/src/main/resources/minecraft_mobs.csv");
+		Loader loader = new FileMobLoader(new File("src/main/resources/minecraft_mobs.csv"));
 
 		MobParser mobParser = new MobParser(",");
 
