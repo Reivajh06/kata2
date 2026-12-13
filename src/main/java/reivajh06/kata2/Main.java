@@ -10,7 +10,7 @@ import java.util.TreeMap;
 
 public class Main {
 
-	static void main() {
+	public static void main(String[] args) {
 		Loader loader = new URLMobLoader("https://raw.githubusercontent.com/Reivajh06/kata2/develop/src/main/resources/minecraft_mobs.csv");
 
 		MobParser mobParser = new MobParser(",");

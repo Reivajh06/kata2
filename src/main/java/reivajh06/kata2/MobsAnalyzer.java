@@ -22,7 +22,7 @@ public class MobsAnalyzer {
 		Map<K, List<String>> groups = new HashMap<>();
 
 		for(Mob mob : mobs) {
-			groups.computeIfAbsent(mobDetail.apply(mob), _ -> new ArrayList<>());
+			groups.computeIfAbsent(mobDetail.apply(mob), k -> new ArrayList<>());
 			groups.get(mobDetail.apply(mob)).add(mob.name());
 		}
 

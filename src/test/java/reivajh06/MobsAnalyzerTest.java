@@ -62,6 +62,6 @@ class MobsAnalyzerTest {
 
 		assertTrue(empty.groupBy(Mob::behaviorType).isEmpty());
 		assertTrue(empty.groupFrequencies(empty.groupBy(Mob::behaviorType)).isEmpty());
-		assertTrue(empty.filterMobs(_ -> true).isEmpty());
+		assertTrue(empty.filterMobs(mob -> true).isEmpty());
 	}
 }

@@ -16,7 +16,7 @@ The dataset comes from this [Kaggle collection](https://www.kaggle.com/datasets/
 
 | Tool | Version | Use |
 |---|---|---|
-| JDK | **25** | The code uses a no-argument `static void main()` and the unnamed variable `_` |
+| JDK | **21** | Compile and run the application |
 | Maven | 3.9+ | Build and execution |
 | JUnit Jupiter | 5.11.4 | Tests, downloaded by Maven |
 | JUnit | 4.13.2 | Declared with test scope, downloaded by Maven |
@@ -26,7 +26,7 @@ The program has no runtime dependencies beyond the JDK.
 
 ## How to build and run
 
-Maven must run on JDK 25, which `mvn -version` shows on its `Java version` line.
+Maven must run on JDK 21 or newer, which `mvn -version` shows on its `Java version` line.
 
 ### 1. Get the code
 
@@ -72,7 +72,7 @@ mvn clean test
 Only the end-to-end verification cases from the assignment:
 
 ```bash
-mvn test -Dtest=Kata2VerificationTest
+mvn test -Dtest=MainVerificationTest
 ```
 
 The tests work offline: URL tests use `file://` URLs and classpath resources.
@@ -80,8 +80,8 @@ The tests work offline: URL tests use `file://` URLs and classpath resources.
 ### From IntelliJ IDEA
 
 1. Open the project folder; IntelliJ detects it as a Maven project.
-2. In *File → Project Structure → Project*, select a JDK 25 SDK.
-3. Run `src/main/java/reivajh06/Kata2.java` with the ▶ icon next to `main`.
+2. In *File → Project Structure → Project*, select a JDK 21 SDK.
+3. Run `src/main/java/reivajh06/kata2/Main.java` with the ▶ icon next to `main`.
 4. Right-click `src/test/java` → *Run 'All Tests'*.
 
 ## Project structure
@@ -132,9 +132,9 @@ A new source is a new class implementing `Loader`. A new destination is a differ
 
 ### The `reivajh06` package
 
-All the code hangs from the root package `reivajh06`, which is the author's GitHub account name ([Reivajh06](https://github.com/Reivajh06)), written in lowercase as Java package names are. The Maven `groupId`, `org.reivajh06`, is based on the same name.
+All the code hangs from the root package `reivajh06.kata2`, which is the author's GitHub account name ([Reivajh06](https://github.com/Reivajh06)), written in lowercase as Java package names are. The Maven `groupId`, `org.reivajh06`, is based on the same name.
 
-Using the account name as the root package gives the code a namespace that identifies its owner and keeps its classes apart from those of other projects. Inside it, sub-packages group classes by role: `loaders`, `model` and `exceptions`.
+Using the account name and the kata as the root package gives the code a namespace that identifies its owner, defines the current exercise from IS2 that wants to solve and keeps its classes apart from those of other projects. Inside it, sub-packages group classes by role: `loaders`, `model` and `exceptions`.
 
 ### Files
 
@@ -144,8 +144,8 @@ kata2/
 ├── README.md
 └── src/
     ├── main/
-    │   ├── java/reivajh06/
-    │   │   ├── Kata2.java              # main: wires Loader → MobParser → MobsAnalyzer → MobWriter
+    │   ├── java/reivajh06/kata2/
+    │   │   ├── Main.java               # main: wires Loader → MobParser → MobsAnalyzer → MobWriter
     │   │   ├── MobParser.java          # text row → Mob
     │   │   ├── ParseResult.java        # valid mobs + parsing errors
     │   │   ├── ParseError.java         # row number, content and error message
@@ -207,7 +207,7 @@ Verification is automated with **JUnit 5**:
 [INFO] BUILD SUCCESS
 ```
 
-[`MainVerificationTest`](src/test/java/reivajh06/Kata2VerificationTest.java) runs the whole pipeline and has one block per case of the assignment's *expected verification* list:
+[`MainVerificationTest`](src/test/java/reivajh06/MainVerificationTest.java) runs the whole pipeline and has one block per case of the assignment's *expected verification* list:
 
 | Assignment case | How it is checked |
 |---|---|
