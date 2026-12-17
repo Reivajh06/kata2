@@ -2,7 +2,7 @@
 
 Software Engineering 2 · School of Computer Engineering · ULPGC
 
-📹 **Explanatory video (≤ 7 min):** [video link](https://VIDEO-LINK)
+📹 **Explanatory video (≤ 7 min):** [video link](https://youtu.be/15c_Gi-UDCM)
 
 ## Goal
 
